@@ -1,0 +1,91 @@
+body {
+    margin: 0;
+    padding: 2vh 2vw;
+    height: 100vh;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #FFF3E0;
+    display: flex;
+    flex-direction: column;
+}
+
+header { text-align: center; margin-bottom: 15px; color: #d35400; }
+header p { margin: 5px 0 0 0; color: #e67e22; font-weight: 500; }
+
+.main-container { display: flex; flex: 1; gap: 20px; overflow: hidden; }
+
+.left-panel {
+    width: 350px;
+    min-width: 350px; /* GARANTIT QUE LE MENU NE DISPARAÎT PAS */
+    flex-shrink: 0;   /* EMPÊCHE LA CARTE D'ÉCRASER LE MENU */
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+#nav-section h2, #chart-section h3, #description-section h3 { margin-top: 0; margin-bottom: 10px; color: #333; }
+#pop-info { margin-bottom: 10px; }
+#breadcrumb { font-weight: bold; color: #e67e22; margin-bottom: 10px; font-size: 0.95em; line-height: 1.4; }
+button#back-btn { cursor: pointer; padding: 10px; background: #e67e22; color: white; border: none; border-radius: 6px; font-weight: bold; width: 100%; transition: background 0.3s; }
+button#back-btn:hover { background: #d35400; }
+#desc-text { font-size: 0.9em; line-height: 1.5; color: #555; text-align: justify; }
+
+.map-frame {
+    flex: 1; 
+    border-radius: 12px; 
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border: 5px solid white; 
+    background: #e5e5e5;
+    position: relative; 
+}
+#map { height: 100%; width: 100%; }
+
+/* --- ENCADRÉ D'AIDE --- */
+#map-guide {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    max-width: 320px;
+    font-size: 0.9em;
+    color: #333;
+    border-left: 5px solid #e67e22;
+    pointer-events: none;
+}
+#map-guide h4 { margin: 0 0 10px 0; color: #d35400; font-size: 1.1em; }
+#map-guide ul { margin: 0; padding-left: 20px; }
+#map-guide li { margin-bottom: 8px; line-height: 1.4; }
+#map-guide li:last-child { margin-bottom: 0; }
+
+/* --- BARRE DE RECHERCHE --- */
+#search-container {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+    width: 260px;
+}
+#search-bar {
+    width: 100%; padding: 12px; border: 2px solid #e67e22; border-radius: 6px;
+    font-size: 14px; outline: none; box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    box-sizing: border-box; transition: border-color 0.3s;
+}
+#search-bar:focus { border-color: #d35400; }
+#search-results {
+    background: white; border-radius: 6px; margin-top: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); max-height: 250px; overflow-y: auto;
+    display: none; border-left: 3px solid #e67e22;
+}
+.search-item { padding: 10px 15px; cursor: pointer; border-bottom: 1px solid #eee; font-size: 0.95em; color: #333; }
+.search-item:last-child { border-bottom: none; }
+.search-item:hover { background: #fef5e7; color: #d35400; font-weight: bold; }

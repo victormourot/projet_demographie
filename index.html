@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorateur Démographique Français</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header>
+        <h1>Explorateur Démographique de la France (En 2024)</h1>
+        <p>Navigation interactive : Régions > Départements > EPCI > Communes</p>
+    </header>
+
+    <div class="main-container">
+        
+        <div class="left-panel">
+            <div id="nav-section">
+                <h2>Navigation</h2>
+                <div id="breadcrumb">France Métropolitaine</div>
+                <button id="back-btn" style="display:none;">&larr; Retour</button>
+            </div>
+
+            <div id="chart-section">
+                <div id="pop-info">
+                    <span id="pop-count" style="font-size: 1.1em; font-weight: bold; color: #333;"></span>
+                </div>
+                
+                <h3 id="chart-title">Survolez une zone</h3>
+                <div class="chart-container" style="position: relative; height:280px; width:100%;">
+                    <canvas id="ageChart"></canvas>
+                </div>
+            </div>
+            
+            <div id="description-section">
+                <h3 id="desc-title">Niveau : Régions</h3>
+                <p id="desc-text">Chargement...</p>
+            </div>
+        </div>
+        
+        <div class="map-frame">
+            <div id="map"></div>
+            
+            <div id="search-container">
+                <input type="text" id="search-bar" placeholder="🔍 Rechercher ici..." autocomplete="off" />
+                <div id="search-results"></div>
+            </div>
+            
+            <div id="map-guide">
+                <h4>💡 Comment ça marche ?</h4>
+                <ul>
+                    <li><b>Survolez</b> une zone pour afficher son nom sur la carte et ses statistiques.</li>
+                    <li><b>Cliquez</b> sur un territoire pour accéder à l'échelon inférieur (ou Wikipédia pour une commune).</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
